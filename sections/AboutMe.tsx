@@ -24,15 +24,15 @@ const MS_PER_YEAR = 365.25 * 24 * 60 * 60 * 1000;
 const yearsOfExperience = Math.floor((Date.now() - Date.UTC(2017, 0)) / MS_PER_YEAR);
 
 const technologies = [
-  { icon: <TypeScriptIcon />, label: "Typescript" },
+  { icon: <TypeScriptIcon />, label: "TypeScript" },
   { icon: <ReactIcon />, label: "React" },
   { icon: <DenoIcon />, label: "Deno" },
   { icon: <FreshIcon />, label: "Fresh" },
   { icon: <PythonIcon />, label: "Python" },
-  { icon: <FastApiIcon />, label: "Fastapi" },
-  { icon: <NodeJsIcon />, label: "Node" },
+  { icon: <FastApiIcon />, label: "FastAPI" },
+  { icon: <NodeJsIcon />, label: "Node.js" },
   { icon: <PostgreSQLIcon />, label: "PostgreSQL" },
-  { icon: <SqliteIcon />, label: "Sqlite" },
+  { icon: <SqliteIcon />, label: "SQLite" },
   { icon: <RedisIcon />, label: "Redis" },
   { icon: <KubernetesIcon />, label: "Kubernetes" },
   { icon: <DockerIcon />, label: "Docker" },

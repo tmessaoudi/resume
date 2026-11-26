@@ -1,3 +1,4 @@
+import type { JSX } from "preact";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../components/Card.tsx";
 import { Badge } from "../components/Badge.tsx";
 import { CalendarDays, MapPin } from "../components/LucideIcons.ts";
@@ -10,6 +11,7 @@ import {
   NodeJsIcon,
   PostgreSQLIcon,
   PythonIcon,
+  RabbitMQIcon,
   ReactIcon,
   RedisIcon,
   SpringIcon,
@@ -17,33 +19,62 @@ import {
   TypeScriptIcon,
 } from "../components/SVGIcons.tsx";
 
+type Experience = {
+  title: string;
+  company: string;
+  location: string;
+  period: string;
+  description: string;
+  achievements: { title?: string; items: string[] }[];
+  technologies: { icon?: JSX.Element; label: string }[];
+};
+
 export function Experiences() {
-  const experiences = [
+  const experiences: Experience[] = [
     {
       title: "Software Engineer",
       company: "Chipiron",
       location: "Remote",
       period: "2026 - Present",
       description:
-        "Building the operator web application for an ultra-low-field breast MRI scanner, from exam workflow to medical image viewing.",
+        "Medtech building an ultra-low-field MRI scanner for breast imaging. Building the operator web application, from exam workflow to medical image viewing.",
       achievements: [
-        "Built the MRI operator application from scratch",
-        "Designed the full exam workflow: drag-and-drop protocols, step-based execution, live scan progress and in-app abort",
-        "Built a JSON Schema-driven form engine for acquisition parameters, with field-level server validation",
-        "Integrated imaging end to end: DICOM storage in an Orthanc PACS, an authenticated DICOMweb proxy and a multi-series Cornerstone.js viewer",
-        "Implemented authentication and role-based access control in a FastAPI service",
-        "Introduced automated front-end testing (Vitest, MSW, Playwright) and API types generated from OpenAPI",
+        {
+          title: "🖥️ MRI Operator Web Application",
+          items: [
+            "Built the operator app from scratch, covering the full exam workflow from protocol setup to image review",
+            "Delivered real-time scan control in the browser: live acquisition progress and in-app abort",
+            "Drag-and-drop protocol building and step-based exam execution",
+            "Designed a dynamic form engine for acquisition parameters (JSON Schema), with field-level server validation",
+          ],
+        },
+        {
+          title: "🩻 DICOM & RIS/PACS Integration",
+          items: [
+            "Integrated DICOM storage in an Orthanc PACS, an authenticated DICOMweb proxy and a multi-series Cornerstone.js viewer",
+            "Imported RIS orders as planned exams via DICOM Modality Worklist, with patient data carried into DICOM files",
+            "Sent acquired series to hospital PACS, with patient search and patient data erasure",
+          ],
+        },
+        {
+          title: "🔐 Access Control & Quality",
+          items: [
+            "Implemented authentication and role-based access control in a FastAPI service",
+            "Introduced automated front-end testing (Vitest, MSW, Playwright) and API types generated from OpenAPI",
+          ],
+        },
       ],
       technologies: [
-        { icon: <TypeScriptIcon />, label: "Typescript" },
+        { icon: <TypeScriptIcon />, label: "TypeScript" },
         { icon: <ReactIcon />, label: "React" },
-        { icon: <TailwindcssIcon />, label: "Tailwindcss" },
+        { icon: <TailwindcssIcon />, label: "Tailwind CSS" },
         { icon: <PythonIcon />, label: "Python" },
         { icon: <FastApiIcon />, label: "FastAPI" },
         { icon: <PostgreSQLIcon />, label: "PostgreSQL" },
         { icon: <DockerIcon />, label: "Docker" },
+        { icon: <RabbitMQIcon />, label: "RabbitMQ" },
         { label: "DICOM" },
-        { label: "RabbitMQ" },
+        { label: "Orthanc" },
       ],
     },
     {
@@ -52,22 +83,53 @@ export function Experiences() {
       location: "Remote",
       period: "2020 - 2025",
       description:
-        "Led full-stack development of a medical imaging platform, with a focus on DICOM, performance, and scalable infrastructure.",
+        "Healthcare technology company in neuroimaging and AI. Led full-stack development of a medical imaging platform, with a focus on DICOM, performance and scalable infrastructure.",
       achievements: [
-        "Rebuilt a neuroimaging web app end-to-end, from React UI to FastAPI backend and Kubernetes pipelines",
-        "Improved api and database request performance by up to 70%",
-        "Reworked or created multiple pipeline microservices",
+        {
+          title: "🧠 Medical Imaging Web Platform",
+          items: [
+            "Led the end-to-end rebuild of a neuroimaging web app, from React UI to FastAPI backend and Kubernetes pipelines",
+            "Cut brain MRI loading times over DICOMweb by up to 70%, from database lookup to in-browser display of high-resolution images",
+            "Delivered a new admin panel, interactive data visualizations and a robust MRI viewer",
+            "Added segmentation correction, lesion tracking, 3D rendering, oblique views and multi-modality support",
+          ],
+        },
+        {
+          title: "🧬 Reporting & Domain Tools",
+          items: [
+            "Rebuilt the clinical report generator (Jinja2 + Puppeteer), with templates per language and disease (Alzheimer's, dementia, MS)",
+            "Created a normative imaging metrics library and a 3D brain mesh microservice for structural MRI",
+          ],
+        },
+        {
+          title: "📦 Scalable Infrastructure",
+          items: [
+            "Helped turn the academic BrainVisa platform into a scalable Kubernetes pipeline",
+            "Reworked or created multiple pipeline microservices",
+          ],
+        },
+        {
+          title: "🏥 Interoperability",
+          items: [
+            "Main developer of the DICOM (DIMSE) agent deployed at customer sites, including its routing logic and detailed logging",
+            "Built an outbound HL7 v2 interface reporting pipeline status and health metrics to hospital systems",
+            "Contributed to the FHIR API, backed by an Aidbox FHIR database",
+          ],
+        },
       ],
       technologies: [
-        { icon: <TypeScriptIcon />, label: "Typescript" },
+        { icon: <TypeScriptIcon />, label: "TypeScript" },
         { icon: <ReactIcon />, label: "React" },
-        { icon: <TailwindcssIcon />, label: "Tailwindcss" },
+        { icon: <TailwindcssIcon />, label: "Tailwind CSS" },
         { icon: <PythonIcon />, label: "Python" },
         { icon: <FastApiIcon />, label: "FastAPI" },
         { icon: <PostgreSQLIcon />, label: "PostgreSQL" },
         { icon: <RedisIcon />, label: "Redis" },
         { icon: <KubernetesIcon />, label: "Kubernetes" },
         { icon: <DockerIcon />, label: "Docker" },
+        { label: "DICOM" },
+        { label: "HL7 v2" },
+        { label: "FHIR" },
       ],
     },
     {
@@ -75,20 +137,27 @@ export function Experiences() {
       company: "Alter Solutions",
       location: "Paris, FR",
       period: "2017 - 2020",
-      description: "Developed multiple client projects from conception to deployment.",
+      description:
+        "Consulting and IT services company. Built 5+ production applications from scratch for clients, from conception to deployment.",
       achievements: [
-        "Built 5+ production applications from scratch",
-        "Reworked a central CRM with microservices",
+        {
+          items: [
+            "IRT System X: built a central dashboard for research project web services",
+            "SFR Altice: moved the customer-service CRM to microservices, with email and SMS notifications",
+            "Thales: built a local web app to visualize military inventory data from Excel files",
+            "PSA: built a backend service to parse raw automotive files",
+          ],
+        },
       ],
       technologies: [
-        { icon: <TypeScriptIcon />, label: "Typescript" },
+        { icon: <TypeScriptIcon />, label: "TypeScript" },
         { icon: <ReactIcon />, label: "React" },
-        { icon: <TailwindcssIcon />, label: "Tailwindcss" },
-        { icon: <NodeJsIcon />, label: "NodeJs" },
+        { icon: <TailwindcssIcon />, label: "Tailwind CSS" },
+        { icon: <NodeJsIcon />, label: "Node.js" },
         { icon: <JavaIcon />, label: "Java" },
         { icon: <SpringIcon />, label: "Spring" },
         { icon: <PostgreSQLIcon />, label: "PostgreSQL" },
-        { icon: <MongoIcon />, label: "Mongo" },
+        { icon: <MongoIcon />, label: "MongoDB" },
       ],
     },
   ];
@@ -136,9 +205,16 @@ export function Experiences() {
 
                 <div className="mb-4">
                   <h4 className="font-medium mb-2">Key Achievements:</h4>
-                  <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                    {exp.achievements.map((achievement, achIndex) => <li key={achIndex}>{achievement}</li>)}
-                  </ul>
+                  <div className="space-y-3">
+                    {exp.achievements.map((group, groupIndex) => (
+                      <div key={groupIndex}>
+                        {group.title && <p className="text-sm font-medium mb-1">{group.title}</p>}
+                        <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                          {group.items.map((item) => <li key={item}>{item}</li>)}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
                 </div>
 
                 <div>

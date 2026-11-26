@@ -2,8 +2,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../co
 import type { JSX } from "preact";
 import { Badge } from "../components/Badge.tsx";
 import {
-  DenoIcon,
   GitHubIcon,
+  HonoIcon,
+  NodeJsIcon,
   ReactIcon,
   SqliteIcon,
   TypeScriptIcon,
@@ -23,11 +24,12 @@ export function SideProjects() {
   const projects: Project[] = [
     {
       title: "Project 'LOM'",
-      description: "A persistent strategy/city-builder browser game ",
+      description: "A persistent strategy/city-builder browser game",
       technologies: [
-        { icon: <TypeScriptIcon />, label: "Typescript" },
+        { icon: <TypeScriptIcon />, label: "TypeScript" },
         { icon: <ReactIcon />, label: "React" },
-        { icon: <DenoIcon />, label: "Deno" },
+        { icon: <HonoIcon />, label: "Hono" },
+        { icon: <NodeJsIcon />, label: "Node.js" },
         { icon: <SqliteIcon />, label: "SQLite" },
       ],
       githubUrl: "https://github.com/tmessaoudi/lom-legacy",

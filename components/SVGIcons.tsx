@@ -950,6 +950,48 @@ export function SqliteIcon(props: Props) {
   );
 }
 
+export function HonoIcon(props: Props) {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-4 w-4" {...props}>
+      <path
+        fill="#E36002"
+        d="M12.445.002a45.529 45.529 0 0 0-5.252 8.146 8.595 8.595 0 0 1-.555-.53 27.796 27.796 0 0 0-1.205-1.542 8.762 8.762 0 0 0-1.251 2.12 20.743 20.743 0 0 0-1.448 5.88 8.867 8.867 0 0 0 .338 3.468c1.312 3.48 3.794 5.593 7.445 6.337 3.055.438 5.755-.333 8.097-2.312 2.677-2.59 3.359-5.634 2.047-9.132a33.287 33.287 0 0 0-2.988-5.59A91.34 91.34 0 0 0 12.615.053a.216.216 0 0 0-.17-.051Zm-.336 3.906a50.93 50.93 0 0 1 4.794 6.552c.448.767.817 1.57 1.108 2.41.606 2.386-.044 4.354-1.951 5.904-1.845 1.298-3.87 1.683-6.072 1.156-2.376-.737-3.75-2.335-4.121-4.794a5.107 5.107 0 0 1 .242-2.266c.358-.908.79-1.774 1.3-2.601l1.446-2.121a397.33 397.33 0 0 0 3.254-4.24Z"
+      />
+    </svg>
+  );
+}
+
+export function FranceFlagIcon(props: Props) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 3 2"
+      preserveAspectRatio="none"
+      class="h-3 w-4 rounded-[2px]"
+      {...props}
+    >
+      <path fill="#0055A4" d="M0 0h1v2H0z" />
+      <path fill="#FFF" d="M1 0h1v2H1z" />
+      <path fill="#EF4135" d="M2 0h1v2H2z" />
+    </svg>
+  );
+}
+
+export function UkFlagIcon(props: Props) {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="10 0 40 30" class="h-3 w-4 rounded-[2px]" {...props}>
+      <clipPath id="uk-flag-diagonals">
+        <path d="M30 15h30v15zv15H0zH0V0zV0h30z" />
+      </clipPath>
+      <path fill="#012169" d="M0 0h60v30H0z" />
+      <path stroke="#FFF" stroke-width="6" d="m0 0 60 30m0-30L0 30" />
+      <path stroke="#C8102E" stroke-width="4" d="m0 0 60 30m0-30L0 30" clip-path="url(#uk-flag-diagonals)" />
+      <path stroke="#FFF" stroke-width="10" d="M30 0v30M0 15h60" />
+      <path stroke="#C8102E" stroke-width="6" d="M30 0v30M0 15h60" />
+    </svg>
+  );
+}
+
 export function ZigIcon(props: Props) {
   return (
     <svg
